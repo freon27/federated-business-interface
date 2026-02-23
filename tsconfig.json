@@ -21,5 +21,31 @@
     "strictInputAccessModifiers": true,
     "strictTemplates": true
   },
-  "files": []
+  "files": [],
+  "references": [
+    {
+      "path": "./projects/shell/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/shell/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/widget-a/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/widget-a/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/widget-b/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/widget-b/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/widget-c/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/widget-c/tsconfig.spec.json"
+    }
+  ]
 }
