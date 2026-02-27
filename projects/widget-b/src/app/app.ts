@@ -1,12 +1,10 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
 
 @Component({
-  selector: 'app-root',
-  imports: [RouterOutlet],
+  selector: 'widget-b-root',
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {
+export class WidgetBComponent {
   protected readonly title = signal('widget-b');
 }

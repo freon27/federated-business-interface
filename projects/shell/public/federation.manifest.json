@@ -1,3 +1,4 @@
 {
-	"widget-a": "http://localhost:4201/remoteEntry.json"
+	"widget-a": "http://localhost:4201/remoteEntry.json",
+	"widget-b": "http://localhost:4202/remoteEntry.json"
 }

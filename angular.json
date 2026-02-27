@@ -200,6 +200,33 @@
 			"prefix": "app",
 			"architect": {
 				"build": {
+					"builder": "@angular-architects/native-federation-v4:build",
+					"options": {},
+					"configurations": {
+						"production": {
+							"target": "widget-b:esbuild:production"
+						},
+						"development": {
+							"target": "widget-b:esbuild:development",
+							"dev": true
+						}
+					},
+					"defaultConfiguration": "production"
+				},
+				"serve": {
+					"builder": "@angular-architects/native-federation-v4:build",
+					"options": {
+						"target": "widget-b:serve-original:development",
+						"rebuildDelay": 500,
+						"dev": true,
+						"cacheExternalArtifacts": false,
+						"port": 0
+					}
+				},
+				"test": {
+					"builder": "@angular/build:unit-test"
+				},
+				"esbuild": {
 					"builder": "@angular/build:application",
 					"options": {
 						"browser": "projects/widget-b/src/main.ts",
@@ -212,6 +239,9 @@
 						],
 						"styles": [
 							"projects/widget-b/src/styles.css"
+						],
+						"polyfills": [
+							"es-module-shims"
 						]
 					},
 					"configurations": {
@@ -238,85 +268,115 @@
 					},
 					"defaultConfiguration": "production"
 				},
-				"serve": {
+				"serve-original": {
 					"builder": "@angular/build:dev-server",
 					"configurations": {
 						"production": {
-							"buildTarget": "widget-b:build:production"
+							"buildTarget": "widget-b:esbuild:production"
 						},
 						"development": {
-							"buildTarget": "widget-b:build:development"
+							"buildTarget": "widget-b:esbuild:development"
 						}
 					},
-					"defaultConfiguration": "development"
+					"defaultConfiguration": "development",
+					"options": {
+						"port": 4202
+					}
+				}
+			}
+		},
+		"widget-c": {
+			"projectType": "application",
+			"schematics": {},
+			"root": "projects/widget-c",
+			"sourceRoot": "projects/widget-c/src",
+			"prefix": "app",
+			"architect": {
+				"build": {
+					"builder": "@angular-architects/native-federation-v4:build",
+					"options": {},
+					"configurations": {
+						"production": {
+							"target": "widget-c:esbuild:production"
+						},
+						"development": {
+							"target": "widget-c:esbuild:development",
+							"dev": true
+						}
+					},
+					"defaultConfiguration": "production"
+				},
+				"serve": {
+					"builder": "@angular-architects/native-federation-v4:build",
+					"options": {
+						"target": "widget-c:serve-original:development",
+						"rebuildDelay": 500,
+						"dev": true,
+						"cacheExternalArtifacts": false,
+						"port": 0
+					}
 				},
 				"test": {
 					"builder": "@angular/build:unit-test"
+				},
+				"esbuild": {
+					"builder": "@angular/build:application",
+					"options": {
+						"browser": "projects/widget-c/src/main.ts",
+						"tsConfig": "projects/widget-c/tsconfig.app.json",
+						"assets": [
+							{
+								"glob": "**/*",
+								"input": "projects/widget-c/public"
+							}
+						],
+						"styles": [
+							"projects/widget-c/src/styles.css"
+						],
+						"polyfills": [
+							"es-module-shims"
+						]
+					},
+					"configurations": {
+						"production": {
+							"budgets": [
+								{
+									"type": "initial",
+									"maximumWarning": "500kB",
+									"maximumError": "1MB"
+								},
+								{
+									"type": "anyComponentStyle",
+									"maximumWarning": "4kB",
+									"maximumError": "8kB"
+								}
+							],
+							"outputHashing": "all"
+						},
+						"development": {
+							"optimization": false,
+							"extractLicenses": false,
+							"sourceMap": true
+						}
+					},
+					"defaultConfiguration": "production"
+				},
+				"serve-original": {
+					"builder": "@angular/build:dev-server",
+					"configurations": {
+						"production": {
+							"buildTarget": "widget-c:esbuild:production"
+						},
+						"development": {
+							"buildTarget": "widget-c:esbuild:development"
+						}
+					},
+					"defaultConfiguration": "development",
+					"options": {
+						"port": 4204
+					}
 				}
 			}
-    },
-    "widget-c": {
-      "projectType": "application",
-      "schematics": {},
-      "root": "projects/widget-c",
-      "sourceRoot": "projects/widget-c/src",
-      "prefix": "app",
-      "architect": {
-        "build": {
-          "builder": "@angular/build:application",
-          "options": {
-            "browser": "projects/widget-c/src/main.ts",
-            "tsConfig": "projects/widget-c/tsconfig.app.json",
-            "assets": [
-              {
-                "glob": "**/*",
-                "input": "projects/widget-c/public"
-              }
-            ],
-            "styles": [
-              "projects/widget-c/src/styles.css"
-            ]
-          },
-          "configurations": {
-            "production": {
-              "budgets": [
-                {
-                  "type": "initial",
-                  "maximumWarning": "500kB",
-                  "maximumError": "1MB"
-                },
-                {
-                  "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
-                }
-              ],
-              "outputHashing": "all"
-            },
-            "development": {
-              "optimization": false,
-              "extractLicenses": false,
-              "sourceMap": true
-            }
-          },
-          "defaultConfiguration": "production"
-        },
-        "serve": {
-          "builder": "@angular/build:dev-server",
-          "configurations": {
-            "production": {
-              "buildTarget": "widget-c:build:production"
-            },
-            "development": {
-              "buildTarget": "widget-c:build:development"
-            }
-          },
-          "defaultConfiguration": "development"
-        },
-        "test": {
-          "builder": "@angular/build:unit-test"
-        }
-      }
-    }
+		}
 	}
 }

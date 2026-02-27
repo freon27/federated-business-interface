@@ -4,14 +4,10 @@ import { loadRemoteModule } from '@angular-architects/native-federation-v4';
 export const routes: Routes = [
   {
     path: 'x',
-    loadComponent: () => loadRemoteModule('widget-a', './Component').then((m) => {
-        console.log(m);
-        
-        return m.WidgetAComponent;
-    }),
+    loadComponent: () => loadRemoteModule('widget-a', './Component').then((m) =>  m.WidgetAComponent),
   },
   {
-    path: '**',
-    redirectTo: 'x',
+    path: 'y',
+    loadComponent: () => loadRemoteModule('widget-b', './Component').then((m) =>  m.WidgetBComponent),
   }
 ];
